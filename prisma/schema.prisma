@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model MediaUpload {
+  id         Int      @id @default(autoincrement())
+  code       String   @unique
+  url        String
+  type       String
+  created_at DateTime @default(now())
+}
